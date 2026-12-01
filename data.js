@@ -7,7 +7,7 @@ const CONFIG = {
     rubro: "Mueblería",
     eslogan: "Muebles para el hogar",
     localidad: "", // PENDIENTE CLIENTE (localidad / zona de entrega)
-    url: "", // PENDIENTE CLIENTE (dominio final)
+    url: "https://vigolomarketing-tech.github.io/TecnoMilo/", // PENDIENTE CLIENTE: cambiar por el dominio final
   },
 
   contacto: {
