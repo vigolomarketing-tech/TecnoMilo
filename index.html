@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placards y muebles para el hogar | TecnoMilo</title>
+<meta name="description" content="Placards con puertas corredizas, con baulera y con espejo. Mirá el catálogo con precios y medidas, consultá por WhatsApp y abonás al recibir.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Placards y muebles para el hogar | TecnoMilo">
+<meta property="og:description" content="Catálogo de placards con precios y medidas. Consultá por WhatsApp y abonás al recibir.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:url" content="">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json" id="ld"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#inicio" class="brand"><img src="img/logo.webp" alt="TecnoMilo, muebles para el hogar" width="52" height="52"><span>Tecno<b>Milo</b></span></a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+  <nav class="links" id="links">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#destacados">Destacados</a>
+    <a href="#como">Cómo comprar</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#contacto" class="btn btn-wa" data-wa>Consultar</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="hero-in">
+    <div class="hero-txt">
+      <p class="pill">Muebles para el hogar</p>
+      <h1>Placards que le dan <em>orden</em> a tu casa</h1>
+      <p class="lead">Puertas corredizas, cajones con guías metálicas, barrales incluidos. Elegí tu modelo, consultanos por WhatsApp y <strong>abonás al recibir</strong>.</p>
+      <div class="cta">
+        <a href="#catalogo" class="btn btn-or">Ver catálogo</a>
+        <a href="#" class="btn btn-wa" data-wa>Escribinos por WhatsApp</a>
+      </div>
+      <ul class="nums">
+        <li><b id="n-mod">15</b><span>modelos</span></li>
+        <li><b id="n-desde">$ 240.000</b><span>desde</span></li>
+        <li><b>24 hs</b><span>por WhatsApp</span></li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <img src="img/logo.webp" alt="Milo, la mascota de TecnoMilo, apoyado sobre el logo" width="520" height="520" class="milo">
+      <span class="chip c1">¡Abonás al recibir!</span>
+      <span class="chip c2">Incluye puertas y barrales</span>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C240 120 480 0 720 50 C960 100 1200 10 1440 60 V120 H0Z" fill="#fff"/></svg>
+</section>
+
+<section class="strip" aria-label="Qué incluyen todos los modelos">
+  <div class="track">
+    <span>✔ Puertas corredizas</span><span>✔ Barrales incluidos</span><span>✔ Cajones con guías metálicas</span><span>✔ Perfilería de aluminio</span><span>✔ Abonás al recibir</span><span>✔ Atención por WhatsApp 24 hs</span>
+    <span aria-hidden="true">✔ Puertas corredizas</span><span aria-hidden="true">✔ Barrales incluidos</span><span aria-hidden="true">✔ Cajones con guías metálicas</span><span aria-hidden="true">✔ Perfilería de aluminio</span><span aria-hidden="true">✔ Abonás al recibir</span><span aria-hidden="true">✔ Atención por WhatsApp 24 hs</span>
+  </div>
+</section>
+
+<section class="sec" id="destacados">
+  <div class="head">
+    <h2>Los más elegidos</h2>
+    <div class="arrows"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+  </div>
+  <div class="carousel" id="carousel" tabindex="0" aria-label="Placards destacados"></div>
+</section>
+
+<section class="sec soft" id="catalogo">
+  <div class="head col">
+    <h2>Catálogo de placards</h2>
+    <p class="sub">Tocá un modelo para ver fotos, medidas y consultar por WhatsApp.</p>
+  </div>
+  <div class="tools">
+    <div class="chips" id="chips" role="tablist"></div>
+    <label class="medida">¿Cuánto espacio tenés? <span><input type="number" id="ancho" inputmode="numeric" min="50" max="400" placeholder="ancho en cm"> cm</span></label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="vacio" id="vacio" hidden>No hay modelos que entren en ese ancho. Escribinos y vemos una medida a tu espacio.</p>
+</section>
+
+<section class="sec" id="como">
+  <h2 class="center">Comprar es fácil</h2>
+  <ol class="steps">
+    <li><span>1</span><h3>Elegí tu placard</h3><p>Mirá el catálogo y fijate que las medidas entren en tu espacio.</p></li>
+    <li><span>2</span><h3>Escribinos por WhatsApp</h3><p>Tocá "Consultar" en el modelo y te llega el mensaje armado.</p></li>
+    <li><span>3</span><h3>Abonás al recibir</h3><p>Coordinamos la entrega y pagás cuando lo recibís.</p></li>
+  </ol>
+</section>
+
+<section class="sec soft" id="preguntas">
+  <h2 class="center">Preguntas frecuentes</h2>
+  <div class="faq">
+    <details><summary>¿Cuándo se paga?</summary><p>Abonás al recibir tu placard.</p></details>
+    <details><summary>¿Qué incluye el precio?</summary><p>Los modelos incluyen puertas y barrales. Cada ficha detalla cajones, estantes y bauleras.</p></details>
+    <details><summary>¿Cómo sé si entra en mi espacio?</summary><p>Cada placard muestra ancho, alto y profundidad en centímetros. Usá el buscador por medida del catálogo o escribinos y te ayudamos.</p></details>
+    <details><summary>¿Cómo los contacto?</summary><p>Por WhatsApp, a cualquier hora. Tocá el botón verde y te respondemos.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <svg class="wave top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C240 0 480 120 720 70 C960 20 1200 110 1440 60 V0 H0Z" fill="#f4f7fc"/></svg>
+  <div class="contact-in">
+    <h2>¿Listo para estrenar placard?</h2>
+    <p>Contanos qué medida necesitás y te asesoramos.</p>
+    <a href="#" class="btn btn-wa big" data-wa>Escribinos por WhatsApp</a>
+    <p class="small" id="ubic"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>© <span id="anio"></span> TecnoMilo · Muebles para el hogar</span>
+    <a href="https://vigolowebstudio.com" target="_blank" rel="noopener">Web hecha por Vigolo Web Studio</a>
+  </div>
+</footer>
+
+<a href="#" class="fab" data-wa aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M4 3h24a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H15l-8 6v-6H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+</a>
+
+<dialog id="modal">
+  <button class="x" id="x" aria-label="Cerrar">×</button>
+  <div class="m-body" id="m-body"></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

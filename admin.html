@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel | TecnoMilo</title>
+<link rel="icon" href="img/favicon.png">
+<style>
+:root{--navy:#0b1f4b;--or:#ff8a00;--soft:#f4f7fc}
+*{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif}
+body{background:var(--soft);color:#12213f;padding:16px;font-size:16px}
+.wrap{max-width:900px;margin:auto}
+h1{color:var(--navy);font-size:1.6rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+button,.b{min-height:44px;border:0;border-radius:999px;padding:0 20px;font-weight:700;font-size:1rem;cursor:pointer;background:var(--navy);color:#fff}
+.or{background:var(--or)}.gr{background:#e3e9f5;color:var(--navy)}.rd{background:#c62828}
+input,textarea{width:100%;min-height:44px;border:2px solid #cfd8ea;border-radius:16px;padding:8px 14px;font-size:1rem}
+.login{max-width:380px;margin:12vh auto;background:#fff;border-radius:28px;padding:28px;display:grid;gap:12px;text-align:center}
+.demo{background:#fff3cd;border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:.92rem}
+.row{display:grid;grid-template-columns:56px 1fr 130px auto auto;gap:10px;align-items:center;background:#fff;border-radius:22px;padding:10px 14px;margin-bottom:8px}
+.row img{width:56px;height:56px;object-fit:contain;border-radius:12px;background:#fff}
+.row b{line-height:1.2}
+.row label{display:flex;gap:6px;align-items:center;font-size:.9rem}
+.row label input{width:22px;min-height:22px}
+dialog{border:0;border-radius:28px;padding:22px;width:min(560px,94vw);max-height:92vh}
+dialog::backdrop{background:#0b1f4bcc}
+.f{display:grid;gap:10px}.f label{font-size:.9rem;font-weight:700;display:grid;gap:4px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tags{display:flex;gap:12px;flex-wrap:wrap}.tags label{display:flex;flex-direction:row;gap:6px;align-items:center}.tags input{width:22px;min-height:22px}
+.fotos{display:flex;gap:8px;flex-wrap:wrap}.fotos div{position:relative}.fotos img{width:84px;height:84px;object-fit:contain;border-radius:14px;background:#f4f7fc}
+.fotos button{position:absolute;top:-6px;right:-6px;min-height:28px;width:28px;padding:0;background:#c62828}
+.msg{color:#c62828;font-weight:700;min-height:1.4em}
+@media(max-width:640px){.row{grid-template-columns:56px 1fr;}.row>*:nth-child(n+3){grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<dialog id="dlg"></dialog>
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script>
+const app = document.getElementById("app"), dlg = document.getElementById("dlg");
+let lista = [], editando = null;
+const TAGS = CONFIG.filtros.filter(([k]) => k !== "todos");
+
+function login() {
+  app.innerHTML = `<form class="login" id="lf"><h1>Panel TecnoMilo</h1>
+    ${Store.remoto() ? '<input type="email" id="em" placeholder="Email" required>' : ""}
+    <input type="password" id="pw" placeholder="Contraseña" required>
+    <button class="or">Entrar</button><p class="msg" id="err"></p>
+    ${Store.remoto() ? "" : '<p style="font-size:.85rem">Modo demo · contraseña: <b>demo</b></p>'}</form>`;
+  document.getElementById("lf").onsubmit = async (e) => {
+    e.preventDefault();
+    try { await Store.login(document.getElementById("em")?.value, document.getElementById("pw").value); panel(); }
+    catch (x) { document.getElementById("err").textContent = x.message; }
+  };
+}
+
+async function panel() {
+  lista = await Store.cargar(true);
+  app.innerHTML = `<div class="bar"><h1>Productos</h1><div><button class="or" id="nuevo">+ Nuevo</button> <button class="gr" id="salir">Salir</button></div></div>
+    ${Store.remoto() ? "" : '<p class="demo">Modo demo: los cambios se guardan solo en este navegador. Para guardarlos en la web real hay que conectar Supabase (ver supabase.sql).</p>'}
+    <div id="rows"></div>
+    ${Store.remoto() ? "" : '<p style="margin-top:14px"><button class="gr" id="reset">Volver a los datos originales</button></p>'}`;
+  filas();
+  document.getElementById("nuevo").onclick = () => editar(null);
+  document.getElementById("salir").onclick = () => { sessionStorage.removeItem("tm_token"); login(); };
+  document.getElementById("reset")?.addEventListener("click", () => { localStorage.removeItem("tm_demo"); panel(); });
+}
+
+function filas() {
+  document.getElementById("rows").innerHTML = lista.map((p) => `
+    <div class="row" data-id="${p.id}">
+      <img src="${p.fotos[0] || "img/logo.webp"}" alt="">
+      <b>${p.nombre}</b>
+      <input type="number" inputmode="numeric" value="${p.precio}" aria-label="Precio de ${p.nombre}" data-k="precio">
+      <label><input type="checkbox" data-k="visible" ${p.visible !== false ? "checked" : ""}> Visible</label>
+      <button class="gr" data-edit>Editar</button>
+    </div>`).join("");
+}
+
+document.getElementById("app").addEventListener("change", async (e) => {
+  const row = e.target.closest(".row"), k = e.target.dataset.k;
+  if (!row || !k) return;
+  const p = lista.find((x) => x.id === row.dataset.id);
+  p[k] = k === "visible" ? e.target.checked : Number(e.target.value);
+  try { await Store.guardar(p, lista); row.style.outline = "3px solid #1fa855"; setTimeout(() => (row.style.outline = ""), 900); }
+  catch (x) { alert("No se pudo guardar: " + x.message); }
+});
+document.getElementById("app").addEventListener("click", (e) => {
+  const r = e.target.closest(".row");
+  if (r && e.target.dataset.edit !== undefined) editar(r.dataset.id);
+});
+
+function editar(id) {
+  editando = id ? structuredClone(lista.find((x) => x.id === id)) : { id: "", nombre: "", precio: 0, ancho: 120, alto: 180, prof: 55, descripcion: "", tags: ["blanco"], extras: [], fotos: [], visible: true, destacado: false };
+  const p = editando;
+  dlg.innerHTML = `<form class="f" id="ef"><h1>${id ? "Editar" : "Nuevo"} producto</h1>
+    <label>Nombre<input id="e-n" value="${p.nombre}" required></label>
+    <div class="g3"><label>Precio ($)<input id="e-p" type="number" value="${p.precio}" required></label><label>Ancho (cm)<input id="e-a" type="number" value="${p.ancho}"></label><label>Alto (cm)<input id="e-h" type="number" value="${p.alto}"></label></div>
+    <label>Profundidad (cm)<input id="e-d" type="number" value="${p.prof}"></label>
+    <label>Descripción<textarea id="e-ds" rows="3">${p.descripcion || ""}</textarea></label>
+    <label>Qué incluye (uno por línea)<textarea id="e-x" rows="3">${p.extras.join("\n")}</textarea></label>
+    <div class="tags">${TAGS.map(([k, n]) => `<label><input type="checkbox" value="${k}" ${p.tags.includes(k) ? "checked" : ""}> ${n}</label>`).join("")}<label><input type="checkbox" id="e-dest" ${p.destacado ? "checked" : ""}> Destacado</label></div>
+    <div><b style="font-size:.9rem">Fotos (la primera es la principal)</b><div class="fotos" id="e-f"></div></div>
+    <label>Agregar foto<input type="file" id="e-file" accept="image/*"></label>
+    <p class="msg" id="e-err"></p>
+    <div class="bar"><button class="or">Guardar</button><button type="button" class="gr" id="e-c">Cancelar</button>${id ? '<button type="button" class="rd" id="e-del">Borrar</button>' : ""}</div></form>`;
+  const pf = () => (document.getElementById("e-f").innerHTML = p.fotos.map((s, i) => `<div><img src="${s}" alt=""><button type="button" data-i="${i}" aria-label="Quitar foto">×</button></div>`).join(""));
+  pf();
+  document.getElementById("e-f").onclick = (e) => { const i = e.target.dataset.i; if (i !== undefined) { p.fotos.splice(i, 1); pf(); } };
+  document.getElementById("e-file").onchange = async (e) => {
+    const err = document.getElementById("e-err");
+    try { err.textContent = "Subiendo…"; p.fotos.push(await Store.subirFoto(e.target.files[0])); pf(); err.textContent = ""; }
+    catch (x) { err.textContent = "No se pudo subir la foto: " + x.message; }
+  };
+  document.getElementById("e-c").onclick = () => dlg.close();
+  document.getElementById("e-del")?.addEventListener("click", async () => {
+    if (!confirm("¿Borrar este producto?")) return;
+    lista = lista.filter((x) => x.id !== p.id);
+    try { await Store.borrar(p.id, lista); dlg.close(); filas(); } catch (x) { alert(x.message); }
+  });
+  document.getElementById("ef").onsubmit = async (e) => {
+    e.preventDefault();
+    const g = (i) => document.getElementById(i).value;
+    Object.assign(p, { nombre: g("e-n").trim(), precio: +g("e-p"), ancho: +g("e-a"), alto: +g("e-h"), prof: +g("e-d"), descripcion: g("e-ds"), extras: g("e-x").split("\n").map((s) => s.trim()).filter(Boolean), destacado: document.getElementById("e-dest").checked, tags: [...dlg.querySelectorAll(".tags input[value]:checked")].map((c) => c.value) });
+    if (!p.id) { p.id = p.nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); p.orden = lista.length; }
+    const i = lista.findIndex((x) => x.id === p.id);
+    i >= 0 ? (lista[i] = p) : lista.push(p);
+    try { await Store.guardar(p, lista); dlg.close(); filas(); } catch (x) { document.getElementById("e-err").textContent = "No se pudo guardar: " + x.message; }
+  };
+  dlg.showModal();
+}
+
+Store.token() ? panel() : login();
+</script>
+</body>
+</html>
